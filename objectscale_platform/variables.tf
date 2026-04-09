@@ -36,9 +36,13 @@ variable "storage_pool_name" {
 
 # Teams configuration
 variable "platform_teams" {
-  description = "Map of teams to onboard. Key is team name, value is AD group/admin."
+  description = "Map of teams to onboard."
   type = map(object({
-    ad_admin_user = string # AD admin user (e.g. "jdoe@corp.local")
+    ad_admin_user = string
+    buckets = list(object({
+      name  = string
+      quota = number
+    }))
   }))
 }
 
